@@ -4,7 +4,7 @@ import banner3 from '../../assets/img/Pagina-quarto/banner 3 (1).png';
 import whatszapp from '../../assets/img/whats.png';
 import './Produtos.css';
 import { useEffect, useState } from 'react';
-import type { Decoracao } from '../../type/decoracao';
+import type { Decoracao } from '../../types/Decoracao';
 import { getDecoracao } from '../../services/decoracaoService';
 
 
@@ -61,11 +61,11 @@ export default function Produtos() {
                 <div className="cards-produto">
                     {
                         decoracao.map((d: Decoracao) => (
-                            <div className='card-produto'>
-                                <img src={`http://localhost:3000/static/${d.imagens[0]}`} alt={"Imagem do Produto: " + d.descricao} />
-                                <p className="descrição">{d.descricao}</p>
-                                <span className="valor">{d.preco}</span>
-                            </div>
+                          <div>
+                            <img src={`http://localhost:3000/static/${d.imagens[0]}`} alt= {"imagem do rpoduto: " + d.descricao}/>
+                            <p>{d.descricao}</p>
+                            <span>{d.preco}</span>
+                           </div>
 
                         ))
                     }
